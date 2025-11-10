@@ -1,0 +1,146 @@
+import React from "react";
+
+// Sundari - Indian fashion & beauty brand website // Tailwind-styled React component, ready for preview
+
+export default function SundariSite() { return ( <div className="min-h-screen bg-rose-50 font-sans text-gray-900"> {/* Header */} <header className="bg-white shadow-sm sticky top-0 z-20"> <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between"> <div className="flex items-center gap-3"> <div className="w-12 h-12 rounded-full bg-gradient-to-br from-rose-400 via-pink-500 to-red-400 flex items-center justify-center text-white font-bold text-lg">S</div> <div> <h1 className="text-xl font-extrabold tracking-wide">Sundari</h1> <p className="text-xs text-rose-500">Every Woman is a Sundari</p> </div> </div>
+
+<nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#" className="hover:text-rose-600">Clothes</a>
+        <a href="#" className="hover:text-rose-600">Earrings</a>
+        <a href="#" className="hover:text-rose-600">Footwear</a>
+        <a href="#" className="hover:text-rose-600">Makeup</a>
+        <a href="#" className="hover:text-rose-600">Purses</a>
+        <a href="#" className="hover:text-rose-600">Perfume</a>
+      </nav>
+
+      <div className="flex items-center gap-4">
+        <input aria-label="search" className="hidden sm:block w-48 px-3 py-2 rounded-lg bg-gray-100 text-sm" placeholder="Search your style..." />
+        <button className="px-4 py-2 rounded-lg bg-rose-500 text-white text-sm font-semibold hover:bg-rose-600 transition">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  {/* Hero */}
+  <section className="max-w-6xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+    <div>
+      <h2 className="text-4xl md:text-5xl font-extrabold leading-tight text-gray-900">Desi Beauty, Modern Style</h2>
+      <p className="mt-4 text-gray-600">Discover handpicked fashion, statement accessories, and beauty essentials that celebrate every woman’s inner Sundari — confident, radiant, and effortlessly stylish.</p>
+
+      <div className="mt-6 flex gap-3">
+        <a href="#shop" className="px-6 py-3 rounded-lg bg-rose-500 text-white font-semibold shadow hover:bg-rose-600 transition">Shop Bestsellers</a>
+        <a href="#collection" className="px-6 py-3 rounded-lg bg-white border border-rose-200 text-rose-600 hover:bg-rose-50">Explore Collections</a>
+      </div>
+
+      <div className="mt-6 text-sm text-gray-500">Free shipping above ₹999 • 7-day easy returns • Cash on Delivery available</div>
+    </div>
+
+    <div className="relative">
+      <img src="https://images.unsplash.com/photo-1586790170158-3e83053a20de?auto=format&fit=crop&w=800&q=60" alt="hero" className="rounded-2xl shadow-lg object-cover w-full h-96" />
+      <div className="absolute left-6 bottom-6 bg-white/90 backdrop-blur p-3 rounded-lg shadow">
+        <div className="text-xs text-gray-500">Editor's pick</div>
+        <div className="font-semibold">Sundari Handcrafted Kurti — ₹1,899</div>
+      </div>
+    </div>
+  </section>
+
+  {/* Category strip */}
+  <section className="max-w-6xl mx-auto px-6 py-6">
+    <h3 className="text-xl font-bold mb-4">Shop by Category</h3>
+    <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
+      {[
+        { title: 'Clothes', img: 'https://images.unsplash.com/photo-1542060748-10c28b62716b' },
+        { title: 'Earrings', img: 'https://images.unsplash.com/photo-1606914469994-3f1e3de51d2b' },
+        { title: 'Footwear', img: 'https://images.unsplash.com/photo-1618354691373-fc65b84bd17d' },
+        { title: 'Makeup', img: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9' },
+        { title: 'Purses', img: 'https://images.unsplash.com/photo-1576566588028-4147f384d3e0' },
+        { title: 'Perfume', img: 'https://images.unsplash.com/photo-1503602642458-232111445657' }
+      ].map((c) => (
+        <a key={c.title} href="#" className="group flex flex-col items-center gap-2 text-center p-3 bg-white rounded-lg shadow-sm hover:shadow-md">
+          <div className="w-20 h-20 rounded-full bg-gray-100 overflow-hidden flex items-center justify-center">
+            <img src={`${c.img}?auto=format&fit=crop&w=300&q=60`} alt={c.title} className="object-cover w-full h-full" />
+          </div>
+          <div className="text-sm font-medium group-hover:text-rose-600">{c.title}</div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {/* Featured products */}
+  <section id="shop" className="max-w-6xl mx-auto px-6 py-8">
+    <div className="flex items-center justify-between">
+      <h3 className="text-2xl font-bold">Trending this week</h3>
+      <a href="#" className="text-sm font-medium text-rose-600">View all</a>
+    </div>
+
+    <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
+      {new Array(8).fill(0).map((_, i) => (
+        <div key={i} className="bg-white rounded-xl p-3 shadow-sm hover:shadow-md transition">
+          <div className="w-full h-44 rounded-md overflow-hidden">
+            <img src={`https://images.unsplash.com/photo-1520975915881-6c9d0f1f1f2a?auto=format&fit=crop&w=800&q=60&ixid=sundari-${i}`} alt={`product-${i}`} className="w-full h-full object-cover" />
+          </div>
+          <div className="mt-3">
+            <div className="text-sm font-semibold">Elegant Cotton Kurta</div>
+            <div className="text-xs text-gray-500">Available in S, M, L, XL</div>
+            <div className="mt-2 flex items-center justify-between">
+              <div className="text-lg font-bold">₹1,299</div>
+              <button className="px-3 py-1 text-sm rounded bg-rose-500 text-white hover:bg-rose-600">Add</button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Newsletter CTA */}
+  <section className="max-w-6xl mx-auto px-6 py-10">
+    <div className="bg-gradient-to-r from-rose-100 to-pink-50 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h4 className="text-2xl font-bold">Get early access to Sundari sales</h4>
+        <p className="mt-2 text-gray-600">Sign up for exclusive launches & 10% off your first order.</p>
+      </div>
+      <div className="flex gap-3 w-full md:w-auto">
+        <input aria-label="email" placeholder="Your email" className="px-4 py-3 rounded-lg bg-white border border-gray-200 w-full md:w-72" />
+        <button className="px-5 py-3 rounded-lg bg-rose-500 text-white font-semibold hover:bg-rose-600">Sign up</button>
+      </div>
+    </div>
+  </section>
+
+  {/* Footer */}
+  <footer className="bg-white border-t mt-10">
+    <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-full bg-rose-400 flex items-center justify-center text-white font-bold">S</div>
+          <div>
+            <div className="font-bold">Sundari</div>
+            <div className="text-sm text-gray-500">Desi Beauty • Modern Style</div>
+          </div>
+        </div>
+        <div className="mt-4 text-sm text-gray-500">Support: hello@sundari.in</div>
+      </div>
+
+      <div className="text-sm text-gray-700">
+        <div className="font-semibold">Shop</div>
+        <ul className="mt-2 space-y-2 text-gray-500">
+          <li>Clothes</li>
+          <li>Earrings</li>
+          <li>Footwear</li>
+          <li>Makeup</li>
+        </ul>
+      </div>
+
+      <div className="text-sm text-gray-700">
+        <div className="font-semibold">Company</div>
+        <ul className="mt-2 space-y-2 text-gray-500">
+          <li>About</li>
+          <li>Careers</li>
+          <li>Contact</li>
+        </ul>
+      </div>
+    </div>
+
+    <div className="border-t py-4 text-center text-sm text-gray-500">© {new Date().getFullYear()} Sundari — Every Woman is a Sundari 💖</div>
+  </footer>
+</div>
+
+); }
